@@ -5,6 +5,11 @@ const App = {
     // Initialize application
     async init() {
         console.log('Initializing Xero Integration Agent...');
+        console.log('Config check:', {
+            clientId: XeroConfig.clientId,
+            redirectUri: XeroConfig.redirectUri,
+            isConfigured: XeroConfig.isConfigured()
+        });
 
         // Check configuration
         if (!XeroConfig.isConfigured()) {
@@ -19,8 +24,11 @@ const App = {
         try {
             const tokens = await XeroOAuth.handleCallback();
             if (tokens) {
+                console.log('OAuth tokens received successfully');
                 this.showSuccess('Successfully connected to Xero!');
                 this.onAuthenticated();
+            } else {
+                console.log('No OAuth callback detected');
             }
         } catch (error) {
             console.error('OAuth callback error:', error);
@@ -29,7 +37,10 @@ const App = {
 
         // Check if already authenticated
         if (XeroOAuth.isAuthenticated()) {
+            console.log('User is already authenticated');
             this.onAuthenticated();
+        } else {
+            console.log('User is not authenticated - showing landing page');
         }
     },
 

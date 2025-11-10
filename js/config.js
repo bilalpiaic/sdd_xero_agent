@@ -12,7 +12,7 @@ const XeroConfig = {
     // Redirect URI must match exactly what's configured in your Xero app
     // For local development: http://localhost:8501
     // For production: your actual domain
-    redirectUri: 'http://localhost:8501',
+    redirectUri: 'http://localhost:8501/',
     
     // Xero OAuth endpoints
     authorizationEndpoint: 'https://login.xero.com/identity/connect/authorize',

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xero Integration Agent</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🔷 Xero Integration Agent</h1>
+            <nav id="main-nav">
+                <button id="nav-dashboard" class="nav-btn">Dashboard</button>
+                <button id="nav-invoices" class="nav-btn">Invoices</button>
+                <button id="logout-btn" class="nav-btn logout" style="display:none;">Disconnect</button>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Landing Page -->
+            <div id="landing-view" class="view active">
+                <div class="hero">
+                    <h2>Connect Your Xero Account</h2>
+                    <p>Securely access your invoices, contacts, and accounting data</p>
+                    <button id="connect-xero-btn" class="primary-btn">Connect to Xero</button>
+                    <div id="connection-status" class="status-message"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view">
+                <h2>Dashboard</h2>
+                <div id="dashboard-content" class="dashboard-grid">
+                    <div class="metric-card">
+                        <h3>Connected Organization</h3>
+                        <p id="org-name" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Invoices</h3>
+                        <p id="invoice-count" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Accounts Receivable</h3>
+                        <p id="accounts-receivable" class="metric-value">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices View -->
+            <div id="invoices-view" class="view">
+                <h2>Invoices</h2>
+                <div id="loading-indicator" class="loading" style="display:none;">
+                    Loading invoices...
+                </div>
+                <div id="invoice-list"></div>
+                <div id="invoice-detail" style="display:none;">
+                    <button id="back-to-list" class="secondary-btn">← Back to List</button>
+                    <div id="invoice-detail-content"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Xero Integration Agent | Built with Spec-Driven Development</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/oauth.js"></script>
+    <script src="js/xero-api.js"></script>
+    <script src="js/invoices.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

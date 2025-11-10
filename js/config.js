@@ -4,7 +4,7 @@
 
 const XeroConfig = {
     // IMPORTANT: Replace with your actual Xero OAuth Client ID
-    clientId: 'EE3FBB75078443C8B175FFF2437B156E',
+    clientId: '49C5D3CE25C04C888BEB6460FA327723',
     
     // Redirect URI must match exactly what's configured in your Xero app
     // For local development: http://localhost:8000

@@ -19,7 +19,7 @@ const TOKEN_PATH = path.join(process.cwd(), '.xero-tokens.json');
 const xero = new XeroClient({
   clientId: process.env.XERO_CLIENT_ID,
   clientSecret: process.env.XERO_CLIENT_SECRET,
-  redirectUris: [process.env.XERO_REDIRECT_URI || 'http://localhost:5000/callback'],
+  redirectUris: [process.env.XERO_REDIRECT_URI || 'http://localhost:8502/callback'],
   scopes: process.env.XERO_SCOPES?.split(',') || [
     'openid',
     'profile',
@@ -105,7 +105,7 @@ async function authenticate() {
   }
 
   // Start callback server
-  const PORT = 5000;
+  const PORT = 8502;
   server.listen(PORT, () => {
     console.log(`Callback server listening on port ${PORT}\n`);
   });

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xero MCP Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h1 { color: #13b5ea; }
+        .success { color: green; font-size: 1.2em; }
+        .error { color: red; }
+        .info { 
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        button {
+            background: #13b5ea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0e8fc4;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔷 Xero MCP Server Authentication</h1>
+        
+        <div id="status"></div>
+        
+        <div class="info">
+            <h3>Quick Setup:</h3>
+            <ol>
+                <li>Update your Xero app redirect URI to: <code>http://localhost:8501/callback</code></li>
+                <li>Click "Authenticate with Xero" below</li>
+                <li>Tokens will be saved to <code>.xero-tokens.json</code></li>
+                <li>Start the MCP server with <code>npm start</code></li>
+            </ol>
+        </div>
+
+        <button onclick="authenticateXero()">🔐 Authenticate with Xero</button>
+        <button onclick="checkTokens()">📋 Check Token Status</button>
+        <button onclick="location.href='/'">🏠 Back to Main App</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const CLIENT_ID = 'EE3FBB75078443C8B175FFF2437B156E';
+        const REDIRECT_URI = 'http://localhost:8501/callback';
+        const SCOPES = 'openid profile email accounting.transactions accounting.contacts accounting.settings';
+
+        function authenticateXero() {
+            const authUrl = `https://login.xero.com/identity/connect/authorize?` +
+                `client_id=${CLIENT_ID}` +
+                `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
+                `&response_type=code` +
+                `&scope=${encodeURIComponent(SCOPES)}`;
+            
+            window.location.href = authUrl;
+        }
+
+        function checkTokens() {
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <h3>Token Status:</h3>
+                <p>Tokens are stored server-side in <code>.xero-tokens.json</code></p>
+                <p>To check if authenticated, try running the MCP server with <code>npm start</code></p>
+            `;
+        }
+
+        // Handle OAuth callback
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+            const error = urlParams.get('error');
+
+            if (error) {
+                document.getElementById('status').innerHTML = 
+                    `<p class="error">❌ Authentication failed: ${error}</p>`;
+            } else if (code) {
+                document.getElementById('status').innerHTML = 
+                    `<p class="success">✅ Authorization code received!</p>
+                     <p>Now exchange this code for tokens by running:</p>
+                     <pre>cd xero-mcp-server
+npm run auth</pre>
+                     <p>Or manually process the code: <code>${code}</code></p>`;
+            }
+        };
+    </script>
+</body>
+</html>

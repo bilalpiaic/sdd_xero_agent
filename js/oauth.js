@@ -117,6 +117,11 @@ const XeroOAuth = {
             code_verifier: codeVerifier
         });
 
+        // Add client secret if available (for confidential clients)
+        if (XeroConfig.clientSecret) {
+            params.append('client_secret', XeroConfig.clientSecret);
+        }
+
         const response = await fetch(XeroConfig.tokenEndpoint, {
             method: 'POST',
             headers: {
@@ -172,6 +177,11 @@ const XeroOAuth = {
             client_id: XeroConfig.clientId,
             refresh_token: refreshToken
         });
+
+        // Add client secret if available (for confidential clients)
+        if (XeroConfig.clientSecret) {
+            params.append('client_secret', XeroConfig.clientSecret);
+        }
 
         const response = await fetch(XeroConfig.tokenEndpoint, {
             method: 'POST',
